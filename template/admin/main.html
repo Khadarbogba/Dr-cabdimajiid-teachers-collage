@@ -1,0 +1,134 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="so">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DACTE - {%block title %}{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <!-- Boxicons (Astaamaha casriga ah ee Dashboard-ka) -->
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <style>
+    .main {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 80vh;
+        background: rgba(0,0,0,0.04);
+        flex-direction: column;
+    }
+    .error{
+      color:red;
+    }
+    a {
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <img src="{% static 'img/logo.png' %}" alt="DACTE Logo" class="college-logo">
+      <div class="brand-text">
+        <h2>DACTE</h2>
+        <span>Since 1998 G.C</span>
+      </div>
+      <button class="close-sidebar" id="closeSidebar"><i class='bx bx-x'></i></button>
+    </div>
+
+        <ul class="nav-links">
+      <li class="{% if request.resolver_match.url_name == 'admin' %}active{% endif %}">
+        <a href="{% url 'admin' %}"><i class='bx bxs-dashboard'></i><span>Dashboard-ka Guud</span></a>
+      </li>
+      <li class="{% if request.resolver_match.url_name == 'users' %}active{% endif %}">
+        <a href="{% url 'users' %}"><i class='bx bxs-dashboard'></i><span>Isticmalayasha (Users)</span></a>
+      </li>
+      <li class="{% if request.resolver_match.url_name == 'student_list' %}active{% endif %}">
+        <a href="{% url 'student_list' %}"><i class='bx bxs-graduation'></i><span>Ardayda (Students)</span></a>
+      </li>
+      <li class="{% if request.resolver_match.url_name == 'teacher_list' %}active{% endif %}">
+        <a href="{% url 'teacher_list' %}"><i class='bx bxs-user-badge'></i><span>Macallimiinta (Faculty)</span></a>
+      </li>
+      <li class="{% if request.resolver_match.url_name == 'department' %}active{% endif %}">
+        <a href="{% url 'department' %}"><i class='bx bxs-book-bookmark'></i><span>Waaxyaha (Departments)</span></a>
+      </li>
+      <li class="{% if request.resolver_match.url_name == 'subjects' %}active{% endif %}">
+        <a href="{% url 'subjects' %}"><i class='bx bxs-book-bookmark'></i><span>Madoyinka (Subjects)</span></a>
+      </li>
+      <li class="{% if request.resolver_match.url_name == 'result' %}active{% endif %}">
+        <a href="{% url 'result' %}"><i class='bx bxs-file-doc'></i><span>Natiijooyinka & Imtixaanka</span></a>
+      </li>
+      <li class="{% if request.resolver_match.url_name == 'certificate' %}active{% endif %}">
+        <a href="{% url 'certificate' %}"><i class='bx bxs-file-doc'></i><span>Certificates</span></a>
+      </li>
+      <li class="{% if request.resolver_match.url_name == 'announcements' %}active{% endif %}">
+        <a href="{% url 'announcements' %}"><i class='bx bxs-megaphone'></i><span>Ogeysiisyada</span></a>
+      </li>
+      <li class="{% if request.resolver_match.url_name == 'settings' %}active{% endif %}">
+        <a href="#settings"><i class='bx bxs-cog'></i><span>Dejinta Nidaamka</span></a>
+      </li>
+    </ul>
+
+
+    <div class="sidebar-footer">
+      <a href="{% url 'logout' %}" class="logout-btn">
+        <i class='bx bx-log-out'></i><span>Ka Bax Nidaamka</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-wrapper">
+    <!-- TOP NAVBAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" id="menuToggle"><i class='bx bx-menu'></i></button>
+        <div class="college-title">
+          <h1>Kulliyada Waxbarashada Bareyaasha Dr. Cabdulmajid</h1>
+          <p>Dr. Abdulmajid College of Teachers Education — Jigjiga</p>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        
+        <button class="icon-btn" title="Ogeysiisyada">
+          <i class='bx bx-bell'></i>
+          <span class="badge">3</span>
+        </button>
+        <div class="user-profile">
+          <img src="{% static 'img/logo.png' %}" alt="Admin">
+          <div class="user-info">
+            <span class="user-name">Maamulka Guud</span>
+            <span class="user-role">Admin Portal</span>
+          </div>
+        </div>
+      </div>
+    </header>
+        <main class="content">
+      <!-- Welcome Banner -->
+          {% block hero %}
+      <section class="welcome-banner">
+        <div class="banner-text">
+          <h2>MR {{request.user.first_name}} Ku Soo Dhawoow Nidaamka Maamulka Kulliyadda (DACTE Portal)</h2>
+          <p>Maamul diiwaanka ardayda, jadwalka waxbarashada, macallimiinta, iyo warbixinnada sanad-dugsiyeedka 2026.</p>
+        </div>
+        {% block button %}
+        <button type="button" class="btn-primary" id="openModalBtn">
+          <i class='bx bx-plus'></i> Diiwaangeli {% block btn-title %}{% endblock %} Cusub
+        </button>
+        {% endblock %} 
+      </section>
+          {% endblock %}
+  {% block content %}
+      
+  {% endblock %}
+    </main>
+  </div>
+  
+  
+  <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>

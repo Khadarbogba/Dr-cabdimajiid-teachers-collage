@@ -1,0 +1,74 @@
+{% extends 'admin/main.html' %}
+{% block button %}
+        <a href="{% url 'add_result' %}" type="button" class="btn-primary" id="openModalBtn">
+          <i class='bx bx-plus'></i> Kudar Cusub Natiijada
+        </a>
+        {% endblock %} 
+
+{% block content %}
+<section class="dashboard-grid" id="results">
+  <div class="card table-card" style="max-height: 600px; min-height: 450px; overflow-x: auto; overflow-y: auto; width: 100%;">
+    <div class="card-header">
+      <h3>Natiijooyinka iyo Imtixaanadka</h3>
+      <div class="filter-group">
+        <select id="semesterFilter">
+          <option value="all">Dhammaan Semester-yada</option>
+          <option value="Semester 1">Semester 1</option>
+          <option value="Semester 2">Semester 2</option>
+        </select>
+      </div>
+    </div>
+    <div class="search-box">
+      <i class='bx bx-search'></i>
+      <input type="text" id="globalSearch" placeholder="Raadi arday, maaddo, ama darajo...">
+    </div>
+    <br>
+
+    <div class="table-responsive">
+      <table id="resultsTable">
+        <thead>
+          <tr>
+            <th>ID Ardayga</th>
+            <th>Ardayga</th>
+            <th>Maaddada</th>
+            <th>Nooca Imtixaanka</th>
+            <th>Semester</th>
+            <th>Dhibcaha</th>
+            <th>Grade</th>
+            <th>Ficil</th>
+          </tr>
+        </thead>
+        <tbody id="resultsTableBody">
+          {% for res in results %}
+          <tr data-semester="{{ res.semester }}">
+            <td><strong>{{ res.student.student_id }}</strong></td>
+            <td>{{ res.student.first_name }} {{ res.student.midle_name }}</td>
+            <td>{{ res.subject }}</td>
+            <td>{{ res.get_exam_type_display }}</td>
+            <td>{{ res.semester }}</td>
+            <td>{{ res.marks }}</td>
+            <td><span class="status-badge status-active">{{ res.grade }}</span></td>
+            <td>
+              <form method="POST" action="{% url 'delete_result' res.pk %}" style="display:inline;" onsubmit="return confirm('Ma hubtaa inaad tirtirto natiijadan?');">
+                {% csrf_token %}
+                <button type="submit" class="delete-btn" title="Tirtir">
+                  <i class='bx bx-trash'></i>
+                </button>
+              </form>
+            </td>
+          </tr>
+          {% empty %}
+          <tr class="empty-row">
+            <td colspan="7" style="text-align:center; color:#64748b;">
+              Weli natiijo imtixaan lama gelin. Riix "Natiijo Cusub".
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+
+{% endblock %}

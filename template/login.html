@@ -1,0 +1,66 @@
+
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}login | DACTE{% endblock %}
+
+
+
+
+{% block extra_css %}
+
+{% endblock %}
+
+
+{% block content %}
+<div class="main">
+<div class="modal">
+
+    <div class="modal-header">
+        <div class="modal-title-group">
+            <img src="{% static 'img/logo.png' %}" alt="DACTE Logo" class="college-logo">
+            <h3>login</h3>
+        </div>
+    </div>
+
+    <form method="POST" action="{% url 'login' %}">
+        {% csrf_token %}
+
+        {% if messages %}
+            {% for message in messages %}
+                <p class="message {{ message.tags }}">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <div class="form-group">
+            <label>User ID</label>
+            <input type="text" name="userid" required placeholder="Create username">
+        </div>
+      
+        <div class="form-group">
+            <label>Username</label>
+            <input type="text" name="username" required placeholder="Create username">
+        </div>
+
+      
+
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" name="password" required placeholder="Create password">
+        </div>
+      
+        <div class="modal-actions">
+            <a href="{% url 'signup' %}" class="btn-secondary" style="text-decoration: none;">signup</a>
+
+            <button type="submit" class="btn-primary">
+                login
+            </button>
+        </div>
+
+    </form>
+
+</div>
+</div>
+{% endblock %}
+

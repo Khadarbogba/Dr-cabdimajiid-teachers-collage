@@ -1,0 +1,110 @@
+{% extends 'admin/main.html' %}
+{% block btn-title %}Macalin{% endblock %} 
+{% block content %}
+
+ <section class="dashboard-grid" id="students" >
+        <!-- Recent Students Table -->
+        <div class="card table-card" style="max-height: 600px;min-height:450px; overflow-x: auto; overflow-y: auto; width: 100%;">
+          <div class="card-header">
+            <h3>Diiwaanka Macaliminta </h3>
+            <div class="filter-group">
+              <select id="deptFilter">
+                <option value="all">Dhammaan Waaxyaha</option>
+                <option value="Mathematics">Mathematics </option>
+                <option value="Somali">Somali</option>
+                <option value="English">English</option>
+                <option value="General Sciense">General Sciense</option>
+                <option value="Environmental Sciense">Environmental Sciense</option>
+                <option value="ECC">ECC</option>
+                <option value="Moral">moral</option>
+              </select>
+            </div>
+          </div>
+          <div class="search-box">
+            <i class='bx bx-search'></i>
+            <input type="text" id="globalSearch" placeholder="Raadi arday, ID, ama waax...">
+          </div>
+          <br>
+
+          <div class="table-responsive">
+            <table id="studentsTable">
+              <thead>
+                <tr>
+                  <th>ID-ga Macalinka</th>
+                  <th>Magaca Oo Dhammaystiran</th>
+                  <th>Waaxda (Department)</th>
+                  <th>Qualification</th>
+                  <th>Xaaladda</th>
+                  <th>Ficil</th>
+                </tr>
+              </thead>
+              <tbody id="studentsTableBody">
+                {% for teacher in teachers %}
+                <tr data-dept="{{ student.department }}">
+                  <td><strong>{{ teacher.teacher_id }}</strong></td>
+                  <td>{{ teacher.first_name }} {{ teacher.midle_name }} {{ teacher.last_name }}</td>
+                  <td>{{ teacher.department }}</td>
+                  <td>{{ teacher.qualification }}</td>
+                  <td><span class="status-badge status-active">{{ teacher.status }}</span></td>
+                  <td>
+                    <form method="POST" action="{% url 'delete_teacher' teacher.pk %}" style="display:inline;" onsubmit="return confirm('Ma hubtaa inaad tirtirto diiwaanka ardaygan?');">
+                      {% csrf_token %}
+                      <button type="submit" class="delete-btn" title="Tirtir">
+                        <i class='bx bx-trash'></i>
+                      </button>
+                    </form>
+                  </td>
+                </tr>
+                {% empty %}
+                <tr class="empty-row">
+                  <td colspan="6" style="text-align:center; color:#64748b;">
+                    Weli arday laguma diiwaangelin database-ka. Riix "Diiwaangeli Arday Cusub".
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+ </section>
+    
+<!-- MODAL: ADD NEW STUDENT -->
+  <div class="modal-overlay" id="studentModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Diiwaangeli Macalin Cusub</h3>
+        <button type="button" class="close-modal" id="closeModalBtn"><i class='bx bx-x'></i></button>
+      </div>
+            <form method="POST" action="{% url 'teacher_list' %}">
+        {% csrf_token %}
+    
+        {% for field in form %}
+        <div class="form-group">
+            <label for="{{ field.id_for_label }}">
+                {{ field.label }}
+            </label>
+
+            {{ field }}
+
+            {% if field.errors %}
+                <small class="text-danger">
+                    {{ field.errors }}
+                </small>
+            {% endif %}
+        </div>
+        {% endfor %}
+
+        <div class="modal-actions">
+            <button type="button" class="btn-secondary">
+                Jooji
+            </button>
+    
+            <button type="submit" class="btn-primary">
+                Kaydi Macalinka
+            </button>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}

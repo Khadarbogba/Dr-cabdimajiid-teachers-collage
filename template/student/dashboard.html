@@ -1,0 +1,241 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="so">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DACTE - Student Portal</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <!-- Boxicons -->
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <img src="{% static 'img/logo.png' %}" alt="DACTE Logo" class="college-logo">
+      <div class="brand-text">
+        <h2>DACTE</h2>
+        <span>Student Portal</span>
+      </div>
+      <button class="close-sidebar" id="closeSidebar"><i class='bx bx-x'></i></button>
+    </div>
+
+    <ul class="nav-links">
+      <li class="active">
+        <a href="#dashboard"><i class='bx bxs-dashboard'></i><span>Dashboard-ka Ardayga</span></a>
+      </li>
+      <li>
+        <a href="#courses"><i class='bx bxs-book-open'></i><span>Koorsooyinkayga</span></a>
+      </li>
+      <li>
+        <a href="#attendance"><i class='bx bxs-calendar-check'></i><span>Xaadirintayda</span></a>
+      </li>
+      <li>
+        <a href="#results"><i class='bx bxs-award'></i><span>Natiijooyinka & GPA</span></a>
+      </li>
+      <li>
+        <a href="#timetable"><i class='bx bxs-time-five'></i><span>Jadwalka Xiisadaha</span></a>
+      </li>
+      <li>
+        <a href="#announcements"><i class='bx bxs-megaphone'></i><span>Ogeysiisyada</span></a>
+      </li>
+    </ul>
+
+    <div class="sidebar-footer">
+      <a href="{% url 'logout' %}" class="logout-btn">
+        <i class='bx bx-log-out'></i><span>Ka Bax Nidaamka</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-wrapper">
+    <!-- TOP NAVBAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" id="menuToggle"><i class='bx bx-menu'></i></button>
+        <div class="college-title">
+          <h1>Kulliyada Waxbarashada Bareyaasha Dr. Cabdulmajid</h1>
+          <p>Student Portal — {{ department|default:"ICT & Education" }}</p>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button class="icon-btn" title="Ogeysiisyada">
+          <i class='bx bx-bell'></i>
+          <span class="badge">2</span>
+        </button>
+        <div class="user-profile">
+          <img src="{% static 'img/logo.png' %}" alt="Student">
+          <div class="user-info">
+            <span class="user-name">{{ student_name|default:"Arday Cusub" }}</span>
+            <span class="user-role">ID: {{ student_id|default:"DACTE/2026/105" }}</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- DASHBOARD BODY -->
+    <main class="content" id="dashboard">
+      <!-- Welcome Banner -->
+      <section class="welcome-banner">
+        <div class="banner-text">
+          <h2>Ku Soo Dhawoow, {{ student_name|default:"Ardayga DACTE" }}</h2>
+          <p>La soco koorsooyinkaaga, xaadirintaada, dhibcaha imtixaanka, iyo ogeysiisyada kulliyadda sanadka 2026.</p>
+        </div>
+        <a href="#results" class="btn-primary">
+          <i class='bx bx-award'></i> Eeg Natiijooyinka
+        </a>
+      </section>
+
+      <!-- KPI / STATS CARDS -->
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon blue"><i class='bx bxs-book-bookmark'></i></div>
+          <div class="stat-details">
+            <h3>{{ enrolled_courses|default:"6" }}</h3>
+            <p>Koorsooyinka La Qaatay</p>
+            <span class="trend neutral">Semester 1 • 2026</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon navy"><i class='bx bxs-graduation'></i></div>
+          <div class="stat-details">
+            <h3>{{ cgpa|default:"3.65" }}</h3>
+            <p>Celceliska GPA (CGPA)</p>
+            <span class="trend up"><i class='bx bx-up-arrow-alt'></i> Heer Sare</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon teal"><i class='bx bxs-user-check'></i></div>
+          <div class="stat-details">
+            <h3>{{ my_attendance|default:"94.5%" }}</h3>
+            <p>Xaadirintayda Guud</p>
+            <span class="trend up"><i class='bx bx-check-circle'></i> Joogto</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon gold"><i class='bx bxs-bell-ring'></i></div>
+          <div class="stat-details">
+            <h3>{{ upcoming_exams|default:"3" }}</h3>
+            <p>Imtixaanno Soo Socda</p>
+            <span class="trend neutral">Final Schedule</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- MAIN DATA SECTION (COURSES & GRADES + ANNOUNCEMENTS) -->
+      <section class="dashboard-grid" id="results">
+        <!-- Student Courses & Grades Table -->
+        <div class="card table-card">
+          <div class="card-header">
+            <h3>Koorsooyinkayga & Dhibcaha</h3>
+            <div class="filter-group">
+              <select id="semesterFilter">
+                <option value="all">Dhammaan Koorsooyinka</option>
+                <option value="Passed">Gudbay</option>
+                <option value="In Progress">Socda</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="search-box">
+            <i class='bx bx-search'></i>
+            <input type="text" id="studentCourseSearch" placeholder="Raadi koorso ama macallin...">
+          </div>
+          <br>
+
+          <div class="table-responsive">
+            <table id="studentCoursesTable">
+              <thead>
+                <tr>
+                  <th>Koodka</th>
+                  <th>Magaca Koorsada</th>
+                  <th>Macallinka</th>
+                  <th>Dhibcaha</th>
+                  <th>Darajada</th>
+                  <th>Xaaladda</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for course in student_courses %}
+                <tr data-status="{{ course.status }}">
+                  <td><strong>{{ course.code }}</strong></td>
+                  <td>{{ course.title }}</td>
+                  <td>{{ course.instructor }}</td>
+                  <td><strong>{{ course.grade_score }}</strong></td>
+                  <td>{{ course.letter_grade }}</td>
+                  <td><span class="status-badge status-active">{{ course.status }}</span></td>
+                </tr>
+                {% empty %}
+                <tr data-status="Passed">
+                  <td><strong>ICT-201</strong></td>
+                  <td>Web & Database Systems</td>
+                  <td>Macallin Axmed</td>
+                  <td><strong>88/100</strong></td>
+                  <td>A</td>
+                  <td><span class="status-badge status-active">Gudbay</span></td>
+                </tr>
+                <tr data-status="Passed">
+                  <td><strong>EDU-104</strong></td>
+                  <td>Principles of Teaching</td>
+                  <td>Macallin Cabdi</td>
+                  <td><strong>82/100</strong></td>
+                  <td>B+</td>
+                  <td><span class="status-badge status-active">Gudbay</span></td>
+                </tr>
+                <tr data-status="In Progress">
+                  <td><strong>ENG-202</strong></td>
+                  <td>Academic English</td>
+                  <td>Macallin Sahra</td>
+                  <td><strong>--</strong></td>
+                  <td>--</td>
+                  <td><span class="status-badge status-active">Socda</span></td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Announcements -->
+        <div class="card info-card" id="announcements">
+          <div class="card-header">
+            <h3>Ogeysiisyada Ardayda</h3>
+          </div>
+          <div class="announcement-list">
+            {% for item in announcements %}
+            <div class="announcement-item">
+              <span class="tag {{ item.tag_color }}">{{ item.tag_label }}</span>
+              <h4>{{ item.title }}</h4>
+              <p>{{ item.message }}</p>
+              <small>{{ item.created_at|timesince }} ka hor</small>
+            </div>
+            {% empty %}
+            <div class="announcement-item">
+              <span class="tag blue">Imtixaan</span>
+              <h4>Jadwalka Imtixaanka Final-ka</h4>
+              <p>Imtixaanka semester-ka 1-aad waxa uu bilaabmayaa Isniinta soo socota 8:30 AM.</p>
+              <small>2 saacadood ka hor</small>
+            </div>
+            <div class="announcement-item">
+              <span class="tag green">Diiwaangelin</span>
+              <h4>Kaarka Aqoonsiga Ardayga</h4>
+              <p>Ardayda aan qaadan kaarka aqoonsiga waxay ka heli karaan xafiiska diiwaangelinta.</p>
+              <small>Shalay</small>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>

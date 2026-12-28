@@ -1,0 +1,35 @@
+{% extends 'admin/main.html' %}
+{% block title %}Ku Dar Ogaysiis Cusub{% endblock %}
+{% block hero %}{% endblock %}
+{% block content %}
+<div class="card" style="max-width: 650px; margin: 0 auto;">
+  <div class="card-header">
+    <h3>Samee Ogaysiis Cusub (Announcement)</h3>
+  </div>
+
+  <form method="post">
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+      <div class="error" style="margin-bottom: 12px;">
+        {{ form.non_field_errors }}
+      </div>
+    {% endif %}
+
+    {% for field in form %}
+      <div class="form-group">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% if field.errors %}
+          <small class="error">{{ field.errors }}</small>
+        {% endif %}
+      </div>
+    {% endfor %}
+
+    <div class="modal-actions">
+      <a href="{% url 'announcements' %}" class="btn-secondary" style="text-decoration: none;">Jooji</a>
+      <button type="submit" class="btn-primary">Daabac Ogaysiiska</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,125 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Password Strength Meter — DACTE</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="welcome-page">
+
+  <div class="main-wrapper welcome-wrapper">
+    <main class="content psm-page-center">
+      <div class="card psm-card">
+        <div class="psm-header">
+          <img src="{% static 'img/logo.png' %}" alt="DACTE Logo" class="college-logo">
+          <h1>Password Strength Meter</h1>
+        </div>
+
+        <form method='post'>
+          <div class="psm-input-box">
+            <input type="text"  placeholder="Enter your username">
+          </div>
+          <div class="psm-input-box">
+            <input type="password" id="password" placeholder="Enter Password" autocomplete="new-password">
+            <button type="button" id="toggle" aria-label="Toggle password visibility">
+              <i class="fa-solid fa-eye" id="toggleIcon"></i>
+            </button>
+          </div>
+        </form>
+
+        <div class="psm-progress">
+          <div id="bar"></div>
+        </div>
+
+        <div class="psm-status">
+          <span id="strength">Weak Password</span>
+          <span id="percent">0%</span>
+        </div>
+
+        <ul class="psm-checklist">
+          <li class="psm-requirement" data-rule="length">
+            <i class="fa-solid fa-circle-xmark icon"></i> 8+ Characters
+          </li>
+          <li class="psm-requirement" data-rule="uppercase">
+            <i class="fa-solid fa-circle-xmark icon"></i> Uppercase Letter
+          </li>
+          <li class="psm-requirement" data-rule="lowercase">
+            <i class="fa-solid fa-circle-xmark icon"></i> Lowercase Letter
+          </li>
+          <li class="psm-requirement" data-rule="number">
+            <i class="fa-solid fa-circle-xmark icon"></i> Number
+          </li>
+          <li class="psm-requirement" data-rule="special">
+            <i class="fa-solid fa-circle-xmark icon"></i> Special Character
+          </li>
+        </ul>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const passwordInput = document.getElementById('password');
+    const toggleBtn = document.getElementById('toggle');
+    const toggleIcon = document.getElementById('toggleIcon');
+    const progressBar = document.getElementById('bar');
+    const strengthText = document.getElementById('strength');
+    const percentText = document.getElementById('percent');
+
+    const rules = {
+      length: (val) => val.length >= 8,
+      uppercase: (val) => /[A-Z]/.test(val),
+      lowercase: (val) => /[a-z]/.test(val),
+      number: (val) => /[0-9]/.test(val),
+      special: (val) => /[^A-Za-z0-9]/.test(val)
+    };
+
+    toggleBtn.addEventListener('click', () => {
+      if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        toggleIcon.classList.replace('fa-eye', 'fa-eye-slash');
+      } else {
+        passwordInput.type = 'password';
+        toggleIcon.classList.replace('fa-eye-slash', 'fa-eye');
+      }
+    });
+
+    passwordInput.addEventListener('input', () => {
+      const value = passwordInput.value;
+      let passedRulesCount = 0;
+
+      Object.keys(rules).forEach(ruleName => {
+        const isRuleValid = rules[ruleName](value);
+        const element = document.querySelector(`[data-rule="${ruleName}"]`);
+        const icon = element.querySelector('.icon');
+
+        if (isRuleValid && value.length > 0) {
+          element.classList.add('valid');
+          icon.classList.replace('fa-circle-xmark', 'fa-circle-check');
+          passedRulesCount++;
+        } else {
+          element.classList.remove('valid');
+          icon.classList.replace('fa-circle-check', 'fa-circle-xmark');
+        }
+      });
+
+      const percentage = value.length === 0 ? 0 : passedRulesCount * 20;
+      progressBar.style.width = `${percentage}%`;
+      percentText.innerText = `${percentage}%`;
+
+      if (percentage <= 40) {
+        strengthText.innerText = 'Weak Password';
+        progressBar.style.backgroundColor = '#ef4444';
+      } else if (percentage <= 80) {
+        strengthText.innerText = 'Medium Password';
+        progressBar.style.backgroundColor = '#f59e0b';
+      } else {
+        strengthText.innerText = 'Strong Password';
+        progressBar.style.backgroundColor = '#10b981';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,291 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="so">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DACTE - Teacher Portal</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <!-- Boxicons -->
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <img src="{% static 'img/logo.png' %}" alt="DACTE Logo" class="college-logo">
+      <div class="brand-text">
+        <h2>DACTE</h2>
+        <span>Teacher Portal</span>
+      </div>
+      <button class="close-sidebar" id="closeSidebar"><i class='bx bx-x'></i></button>
+    </div>
+
+    <ul class="nav-links">
+      <li class="active">
+        <a href="#dashboard"><i class='bx bxs-dashboard'></i><span>Dashboard-ka Macallinka</span></a>
+      </li>
+      <li>
+        <a href="#my-classes"><i class='bx bxs-chalkboard'></i><span>Fasalladayda (Classes)</span></a>
+      </li>
+      <li>
+        <a href="#attendance"><i class='bx bxs-user-check'></i><span>Xaadirinta (Attendance)</span></a>
+      </li>
+      <li>
+        <a href="#grades"><i class='bx bxs-edit-alt'></i><span>Dhibcaha & Natiijooyinka</span></a>
+      </li>
+      <li>
+        <a href="#materials"><i class='bx bxs-folder-open'></i><span>Casharrada (Materials)</span></a>
+      </li>
+      <li>
+        <a href="#announcements"><i class='bx bxs-megaphone'></i><span>Ogeysiisyada</span></a>
+      </li>
+    </ul>
+
+    <div class="sidebar-footer">
+      <a href="{% url 'logout' %}" class="logout-btn">
+        <i class='bx bx-log-out'></i><span>Ka Bax Nidaamka</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-wrapper">
+    <!-- TOP NAVBAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" id="menuToggle"><i class='bx bx-menu'></i></button>
+        <div class="college-title">
+          <h1>Kulliyada Waxbarashada Bareyaasha Dr. Cabdulmajid</h1>
+          <p>Teacher Workspace — Jigjiga</p>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button class="icon-btn" title="Ogeysiisyada">
+          <i class='bx bx-bell'></i>
+          <span class="badge">2</span>
+        </button>
+        <div class="user-profile">
+          <img src="{% static 'img/logo.png' %}" alt="Teacher">
+          <div class="user-info">
+            <span class="user-name">{{ teacher_name|default:"Macallin Axmed" }}</span>
+            <span class="user-role">Faculty / Teacher</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- DASHBOARD BODY -->
+    <main class="content" id="dashboard">
+      <!-- Welcome Banner -->
+      <section class="welcome-banner">
+        <div class="banner-text">
+          <h2>Ku Soo Dhawoow, {{ teacher_name|default:"Macallin Axmed" }}</h2>
+          <p>Maamul fasalladaada, xaadirinta ardayda, dhibcaha imtixaanka, iyo casharrada semester-ka 2026.</p>
+        </div>
+        <button type="button" class="btn-primary" id="openGradeModalBtn">
+          <i class='bx bx-plus'></i> Geli Dhibcaha Arday
+        </button>
+      </section>
+
+      <!-- KPI / STATS CARDS -->
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon blue"><i class='bx bxs-chalkboard'></i></div>
+          <div class="stat-details">
+            <h3>{{ assigned_classes|default:"4" }}</h3>
+            <p>Fasallada Lagaa Rabo</p>
+            <span class="trend neutral">Semester 1 • 2026</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon navy"><i class='bx bxs-graduation'></i></div>
+          <div class="stat-details">
+            <h3>{{ total_class_students|default:"168" }}</h3>
+            <p>Wadarta Ardaydaada</p>
+            <span class="trend up"><i class='bx bx-check-circle'></i> Dhammaan Waa Firfircoon</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon teal"><i class='bx bxs-user-check'></i></div>
+          <div class="stat-details">
+            <h3>{{ attendance_rate|default:"95.8%" }}</h3>
+            <p>Celceliska Xaadirinta</p>
+            <span class="trend up"><i class='bx bx-up-arrow-alt'></i> +2.1% Toddobaadkan</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon gold"><i class='bx bxs-file-doc'></i></div>
+          <div class="stat-details">
+            <h3>{{ pending_grading|default:"12" }}</h3>
+            <p>Shaqooyin Sugaya Saxid</p>
+            <span class="trend neutral">Assignments & Quizzes</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- MAIN DATA SECTION (CLASSES & GRADES + ANNOUNCEMENTS) -->
+      <section class="dashboard-grid" id="my-classes">
+        <!-- Assigned Classes & Student Grades Table -->
+        <div class="card table-card">
+          <div class="card-header">
+            <h3>Liiska Ardayda & Dhibcaha Fasallada</h3>
+            <div class="filter-group">
+              <select id="classFilter">
+                <option value="all">Dhammaan Fasallada</option>
+                <option value="ICT-201">ICT-201 (Web & DB)</option>
+                <option value="EDU-104">EDU-104 (Pedagogy)</option>
+                <option value="MAT-302">MAT-302 (Calculus II)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="search-box">
+            <i class='bx bx-search'></i>
+            <input type="text" id="teacherSearch" placeholder="Raadi arday ama ID...">
+          </div>
+          <br>
+
+          <div class="table-responsive">
+            <table id="teacherStudentsTable">
+              <thead>
+                <tr>
+                  <th>ID-ga Ardayga</th>
+                  <th>Magaca Ardayga</th>
+                  <th>Koorso / Fasal</th>
+                  <th>Xaadirinta</th>
+                  <th>Dhibcaha</th>
+                  <th>Xaaladda</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for record in class_records %}
+                <tr data-class="{{ record.course_code }}">
+                  <td><strong>{{ record.student_id }}</strong></td>
+                  <td>{{ record.student_name }}</td>
+                  <td>{{ record.course_code }}</td>
+                  <td>{{ record.attendance }}</td>
+                  <td><strong>{{ record.score }}</strong></td>
+                  <td><span class="status-badge status-active">{{ record.status }}</span></td>
+                </tr>
+                {% empty %}
+                <tr>
+                  <td><strong>DACTE/2026/101</strong></td>
+                  <td>Hodan Cabdi Xasan</td>
+                  <td>ICT-201</td>
+                  <td>96%</td>
+                  <td><strong>88/100</strong></td>
+                  <td><span class="status-badge status-active">Gudbay</span></td>
+                </tr>
+                <tr>
+                  <td><strong>DACTE/2026/102</strong></td>
+                  <td>Yuusuf Maxamed Warsame</td>
+                  <td>EDU-104</td>
+                  <td>92%</td>
+                  <td><strong>81/100</strong></td>
+                  <td><span class="status-badge status-active">Gudbay</span></td>
+                </tr>
+                <tr>
+                  <td><strong>DACTE/2026/103</strong></td>
+                  <td>Fadumo Ismaaciil Cali</td>
+                  <td>MAT-302</td>
+                  <td>98%</td>
+                  <td><strong>91/100</strong></td>
+                  <td><span class="status-badge status-active">Gudbay</span></td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Announcements & Schedule -->
+        <div class="card info-card" id="announcements">
+          <div class="card-header">
+            <h3>Ogeysiisyada Macallimiinta</h3>
+          </div>
+          <div class="announcement-list">
+            {% for item in announcements %}
+            <div class="announcement-item">
+              <span class="tag {{ item.tag_color }}">{{ item.tag_label }}</span>
+              <h4>{{ item.title }}</h4>
+              <p>{{ item.message }}</p>
+              <small>{{ item.created_at|timesince }} ka hor</small>
+            </div>
+            {% empty %}
+            <div class="announcement-item">
+              <span class="tag blue">Dhibcaha</span>
+              <h4>Xilliga Gudbinta Natiijooyinka</h4>
+              <p>Fadlan soo gudbi dhibcaha Continuous Assessment ka hor Khamiista 4:00 PM.</p>
+              <small>1 saacad ka hor</small>
+            </div>
+            <div class="announcement-item">
+              <span class="tag green">Fasal</span>
+              <h4>Jadwalka Xiisadaha Cusub</h4>
+              <p>Fasalka ICT-201 waxaa loo wareejiyay Hall B2 laga bilaabo berri.</p>
+              <small>Shalay</small>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: ENTER STUDENT GRADE -->
+  <div class="modal-overlay" id="gradeModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Geli Dhibcaha Ardayga</h3>
+        <button type="button" class="close-modal" id="closeGradeModalBtn"><i class='bx bx-x'></i></button>
+      </div>
+      <form method="POST" action="#" id="addGradeForm">
+        {% csrf_token %}
+        <div class="form-group">
+          <label for="gradeStudentId">ID-ga Ardayga</label>
+          <input type="text" id="gradeStudentId" name="student_id" required placeholder="Tusaale: DACTE/2026/101">
+        </div>
+        <div class="form-group">
+          <label for="gradeCourse">Koorsada</label>
+          <select id="gradeCourse" name="course_code" required>
+            <option value="ICT-201">ICT-201 (Web & DB)</option>
+            <option value="EDU-104">EDU-104 (Pedagogy)</option>
+            <option value="MAT-302">MAT-302 (Calculus II)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="gradeScore">Dhibcaha (0 - 100)</label>
+          <input type="number" id="gradeScore" name="score" min="0" max="100" required placeholder="Tusaale: 85">
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="cancelGradeModalBtn">Jooji</button>
+          <button type="submit" class="btn-primary">Kaydi Dhibcaha</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="{% static 'js/script.js' %}"></script>
+  <script>
+    const openGradeModalBtn = document.getElementById('openGradeModalBtn');
+    const closeGradeModalBtn = document.getElementById('closeGradeModalBtn');
+    const cancelGradeModalBtn = document.getElementById('cancelGradeModalBtn');
+    const gradeModal = document.getElementById('gradeModal');
+
+    if (openGradeModalBtn && gradeModal) {
+      openGradeModalBtn.addEventListener('click', () => gradeModal.classList.add('active'));
+    }
+    if (closeGradeModalBtn && gradeModal) {
+      closeGradeModalBtn.addEventListener('click', () => gradeModal.classList.remove('active'));
+    }
+    if (cancelGradeModalBtn && gradeModal) {
+      cancelGradeModalBtn.addEventListener('click', () => gradeModal.classList.remove('active'));
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,237 @@
+{% extends 'admin/main.html' %}
+{% load static %}
+{% block hero %}{% endblock %}
+{% block content %}
+<div class="welcome-banner">
+  <div class="banner-text">
+    <h2>Daabacaadda Shahaadooyinka Ardayda</h2>
+    <p>Ka soo dooro arday database-ka si aad u hubiso darajadiisa oo aad u daabacdo shahaado rasmi ah.</p>
+  </div>
+  <div class="welcome-hero-actions">
+    <button type="button" class="btn-primary" onclick="window.print()">
+      <i class='bx bx-printer'></i> Daabac Shahaadada
+    </button>
+  </div>
+</div>
+
+<div class="cert-layout">
+  <!-- DHINACA BIDIX: XULASHADA ARDAYGA & LIVE EDIT -->
+  <div class="card">
+    <div class="card-header">
+      <h3>Xogta Shahaadada</h3>
+    </div>
+
+    <!-- Form lagu soo xulayo ardayga database-ka ku jira -->
+    <form method="GET" action="{% url 'certificate' %}" style="margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--border-color);">
+      <div class="form-group">
+        <label for="studentSelect">Ka soo dooro Arday (Database)</label>
+        <select name="student" id="studentSelect" onchange="this.form.submit()">
+          <option value="">-- Dooro Arday --</option>
+          {% for std in students %}
+            <option value="{{ std.pk }}" {% if selected_student and selected_student.pk == std.pk %}selected{% endif %}>
+              {{ std.student_id }} - {{ std.first_name }} {{ std.midle_name }} {{ std.last_name }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+    </form>
+
+    <!-- Qaybta Live Preview-ga ee gacanta lagu saxo -->
+    <div class="form-group">
+      <label for="inName">Magaca Buuxa ee Ardayga</label>
+      <input
+        type="text"
+        id="inName"
+        value="{% if selected_student %}{{ selected_student.first_name }} {{ selected_student.midle_name }} {{ selected_student.last_name }}{% else %}Magaca Ardayga{% endif %}"
+        oninput="updateCert()"
+      >
+    </div>
+
+    <div class="form-group">
+      <label for="inId">ID-ga Ardayga</label>
+      <input
+        type="text"
+        id="inId"
+        value="{% if selected_student %}{{ selected_student.student_id }}{% else %}STD-2026-001{% endif %}"
+        oninput="updateCert()"
+      >
+    </div>
+
+    <div class="form-group">
+      <label for="inCourse">Barnaamijka &amp; Waaxda</label>
+      <input
+        type="text"
+        id="inCourse"
+        value="{% if selected_student %}{{ selected_student.program }} in {{ selected_student.department.name|default:'General Studies' }}{% else %}Degree in ICT &amp; Education{% endif %}"
+        oninput="updateCert()"
+      >
+    </div>
+
+    <div class="form-group">
+      <label for="inGrade">Darajada (Grade)</label>
+      <input
+        type="text"
+        id="inGrade"
+        value="{{ overall_grade }}"
+        oninput="updateCert()"
+      >
+    </div>
+
+    <div class="form-group">
+      <label for="inDate">Taariikhda Qalin-jabinta</label>
+      <input
+        type="date"
+        id="inDate"
+        value="{{ today }}"
+        oninput="updateCert()"
+      >
+    </div>
+
+    <button
+      type="button"
+      class="btn-primary"
+      style="width: 100%; justify-content: center; background: var(--primary-dark); color: var(--white); margin-top: 8px;"
+      onclick="window.print()"
+    >
+      <i class='bx bxs-printer'></i> Print / Save as PDF
+    </button>
+  </div>
+
+  <!-- DHINACA MIDIG: WARQADDA SHAHAADADA -->
+  <div class="cert-preview-container">
+    <div class="certificate-paper" id="certificateArea">
+      <div class="cert-outer-border">
+        <div class="cert-inner-border">
+          <img src="{% static 'images/logo.png' %}" alt="Watermark" class="cert-watermark" onerror="this.style.display='none'">
+
+          <!-- Madaxa Shahaadada -->
+          <div class="cert-header">
+            <img src="{% static 'img/logo.png' %}" alt="College Logo" onerror="this.src='https://via.placeholder.com/68'">
+            <h2>DR. ABDULMAJID HUSSEIN COLLEGE</h2>
+            <p>College of Teachers Education &amp; Academic Excellence</p>
+          </div>
+
+          <!-- Cinwaanka -->
+          <div class="cert-title-box">
+            <h1>Certificate of Completion</h1>
+            <span>SHAHAADO QALIN-JABIN</span>
+          </div>
+
+          <!-- Nuxurka -->
+          <div class="cert-body">
+            <p class="cert-intro">Maamulka Kulliyaddu wuxuu caddaynayaa in ardayga magaciisu hoos ku qoran yahay:</p>
+            <div class="cert-student-name" id="outName">
+              {% if selected_student %}
+                {{ selected_student.first_name }} {{ selected_student.midle_name }} {{ selected_student.last_name }}
+              {% else %}
+                Magaca Ardayga
+              {% endif %}
+            </div>
+            <p class="cert-desc">
+              Uu si guul ah u dhammaystay dhammaan shuruudihii iyo imtixaanaadkii looga baahnaa barashada
+              <strong id="outCourse">
+                {% if selected_student %}
+                  {{ selected_student.program }} in {{ selected_student.department.name|default:'General Studies' }}
+                {% else %}
+                  Degree in ICT &amp; Education
+                {% endif %}
+              </strong>,
+              isagoo ku baasay darajada <strong id="outGrade">{{ overall_grade }}</strong>.
+            </p>
+          </div>
+
+          <!-- Saxiixyada, QR Code iyo Shaabadda -->
+          <div>
+            <div class="cert-footer">
+              <div class="cert-sign-box">
+                <div class="cert-sign-line">Madaxa Waaxda</div>
+                <div class="cert-sign-role">
+                  {% if selected_student and selected_student.department and selected_student.department.head_of_department %}
+                    {{ selected_student.department.head_of_department }}
+                  {% else %}
+                    Head of Department
+                  {% endif %}
+                </div>
+              </div>
+
+              <div class="cert-qr-box">
+                <div id="qrcodeCanvas"></div>
+                <span class="cert-qr-label">Scan to Verify</span>
+              </div>
+
+              <div class="cert-seal">
+                <span>OFFICIAL</span>
+                <span>SEAL</span>
+                <span>2026</span>
+              </div>
+
+              <div class="cert-sign-box">
+                <div class="cert-sign-line">Guddoomiyaha Kulliyadda</div>
+                <div class="cert-sign-role">College Dean</div>
+              </div>
+            </div>
+
+            <div class="cert-meta">
+              <span>Student ID: <strong id="outId">{% if selected_student %}{{ selected_student.student_id }}{% else %}STD-2026-001{% endif %}</strong></span>
+              <span>Cert Code: <strong id="outCertCode">CERT-{% if selected_student %}{{ selected_student.student_id }}{% else %}2026-001{% endif %}</strong></span>
+              <span>Taariikhda la bixiyay: <strong id="outDate">{{ today }}</strong></span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+  let qrInstance = null;
+
+  function renderQRCode(name, studentId, grade, certCode) {
+    const container = document.getElementById('qrcodeCanvas');
+    if (!container || typeof QRCode === 'undefined') return;
+
+    const verifyUrl = `${window.location.origin}/verify-certificate/?code=${encodeURIComponent(certCode)}&id=${encodeURIComponent(studentId)}&name=${encodeURIComponent(name)}&grade=${encodeURIComponent(grade)}`;
+
+    container.innerHTML = '';
+    qrInstance = new QRCode(container, {
+      text: verifyUrl,
+      width: 74,
+      height: 74,
+      colorDark: '#0d3269',
+      colorLight: '#ffffff',
+      correctLevel: QRCode.CorrectLevel.M
+    });
+  }
+
+  function updateCert() {
+    const name = document.getElementById('inName').value || 'Magaca Ardayga';
+    const studentId = document.getElementById('inId').value || 'STD-000';
+    const course = document.getElementById('inCourse').value;
+    const grade = document.getElementById('inGrade').value;
+    const certCode = `CERT-${studentId.replace(/\s+/g, '')}`;
+
+    document.getElementById('outName').textContent = name;
+    document.getElementById('outId').textContent = studentId;
+    document.getElementById('outCertCode').textContent = certCode;
+    document.getElementById('outCourse').textContent = course;
+    document.getElementById('outGrade').textContent = grade;
+
+    const rawDate = document.getElementById('inDate').value;
+    if (rawDate) {
+      const dateObj = new Date(rawDate);
+      const formatted = dateObj.toLocaleDateString('en-GB', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric'
+      });
+      document.getElementById('outDate').textContent = formatted;
+    }
+
+    renderQRCode(name, studentId, grade, certCode);
+  }
+
+  document.addEventListener('DOMContentLoaded', updateCert);
+</script>
+{% endblock %}

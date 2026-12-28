@@ -1,0 +1,148 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="so">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DACTE — Kulliyada Waxbarashada Bareyaasha Dr. Cabdulmajid</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body class="welcome-page">
+
+  <!-- MAIN WRAPPER (NO SIDEBAR) -->
+  <div class="main-wrapper welcome-wrapper">
+
+    <!-- TOP NAVBAR -->
+    <header class="topbar welcome-topbar">
+      <div class="topbar-left">
+        <a href="#" class="welcome-brand">
+          <img src="{% static 'img/logo.png' %}" alt="DACTE Logo" class="college-logo">
+          <div class="college-title">
+            <h1>Kulliyada Waxbarashada Bareyaasha Dr. Cabdulmajid</h1>
+            <p>Dr. Abdulmajid College of Teachers Education — Since 1998 G.C</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="topbar-right">
+        <nav class="welcome-nav">
+          <a href="#about">Nagu Saabsan</a>
+          <a href="#programs">Waaxyaha</a>
+          <a href="#contact">Xidhiidhka</a>
+        </nav>
+
+        <button type="button" class="btn-secondary top-auth" id="openSignupModal">
+          <i class='bx bx-user-plus'></i>
+          <span>Signup</span>
+        </button>
+
+        <button type="button" class="btn-primary welcome-login-btn top-auth" id="openLoginModal">
+          <i class='bx bx-log-in'></i>
+          <span>Login</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- CONTENT -->
+    <main class="content welcome-content">
+
+      <!-- HERO / WELCOME BANNER -->
+      <section class="welcome-banner">
+        <div class="banner-text">
+          <h2>Ku Soo Dhawoow Kulliyada Waxbarashada Bareyaasha Dr. Cabdulmajid</h2>
+          <p>
+            Tababaridda bareyaal aqoon, xirfad, iyo anshax leh oo dhisa mustaqbalka waxbarashada.
+            Gal nidaamka maamulka ama ardayda adiga oo isticmaalaya badhanka Login ama Signup.
+          </p>
+        </div>
+        <div class="welcome-hero-actions second-auth">
+          <a href='{% url "login" %}' type="button" class="btn-primary" id="heroLoginModal" style="text-decoration: none;">
+            <i class='bx bx-lock-open'></i> Login Portal
+          </a>
+          <a href='{% url "signup" %}' type="button" class="btn-secondary" id="heroSignupModal" style="text-decoration: none;">
+            <i class='bx bx-user-plus'></i> Signup
+          </a>
+        </div>
+      </section>
+
+      <!-- QUICK HIGHLIGHTS (STATS GRID) -->
+      <section class="stats-grid" id="about">
+        <div class="stat-card">
+          <div class="stat-icon blue"><i class='bx bxs-graduation'></i></div>
+          <div class="stat-details">
+            <h3>2,450+</h3>
+            <p>Ardayda Kulliyadda</p>
+            <span class="trend up"><i class='bx bx-check-circle'></i> Barnaamijyo Tayaysan</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon navy"><i class='bx bxs-chalkboard'></i></div>
+          <div class="stat-details">
+            <h3>118</h3>
+            <p>Macallimiinta & Bareyaasha</p>
+            <span class="trend up"><i class='bx bx-award'></i> Khibrad Tacliimeed</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon teal"><i class='bx bxs-book-bookmark'></i></div>
+          <div class="stat-details">
+            <h3>14</h3>
+            <p>Waaxyaha Waxbarashada</p>
+            <span class="trend neutral">Diploma & Degree</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon gold"><i class='bx bxs-time-five'></i></div>
+          <div class="stat-details">
+            <h3>1998 G.C</h3>
+            <p>Sanadkii La Aasaasay</p>
+            <span class="trend up"><i class='bx bx-trending-up'></i> Adeeg Joogto Ah</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROGRAMS / DEPARTMENTS CARDS -->
+      <section class="card programs-section-card" id="programs">
+        <div class="card-header">
+          <h3>Waaxyaha Waxbarashada (Departments)</h3>
+        </div>
+        <div class="programs-mini-grid">
+          <div class="program-mini-item">
+            <h4>Mathematics & Physics</h4>
+            <p>Barashada xisaabta, fiisigiska, iyo xeeladaha wax-dhigidda sayniska.</p>
+          </div>
+          <div class="program-mini-item">
+            <h4>English & Somali</h4>
+            <p>Horumarinta xirfadda luqadaha, qoraalka, iyo baridda afafka.</p>
+          </div>
+          <div class="program-mini-item">
+            <h4>Biology & Chemistry</h4>
+            <p>Aqoon saynis oo ku dhisan shaybaar iyo tababar macallinimo.</p>
+          </div>
+          <div class="program-mini-item">
+            <h4>ICT & Education</h4>
+            <p>Isticmaalka tignoolajiyada iyo nidaamyada waxbarashada casriga ah.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="welcome-footer" id="contact">
+      <div class="footer-left">
+        <img src="{% static 'img/logo.png' %}" alt="DACTE Logo" class="college-logo">
+        <span>Kulliyada Waxbarashada Bareyaasha Dr. Cabdulmajid — DACTE</span>
+      </div>
+      <p>© 2026 Dr. Abdulmajid College of Teachers Education. Dhammaan xuquuqdu way dhowran tahay.</p>
+    </footer>
+
+  </div>
+
+
+</body>
+</html>

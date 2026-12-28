@@ -1,0 +1,82 @@
+
+{% load static %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="so">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}DACTE{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <style>
+    .main {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 80vh;
+        background: rgba(0,0,0,0.04);
+        flex-direction: column;
+    }
+    .error{
+      color:red;
+    }
+  </style>
+  {% block extra_css %}{% endblock %}
+</head>
+<body class="welcome-page">
+  <div class="main-wrapper welcome-wrapper">
+{% block header %}
+  <!-- MAIN WRAPPER (NO SIDEBAR) -->
+
+    <!-- TOP NAVBAR -->
+    <header class="topbar welcome-topbar">
+      <div class="topbar-left">
+        <a href="{% url 'home' %}" class="welcome-brand">
+          <img src="{% static 'img/logo.png' %}" alt="DACTE Logo" class="college-logo">
+          <div class="college-title">
+            <h1>Kulliyada Waxbarashada Bareyaasha Dr. Cabdulmajid</h1>
+            <p>Dr. Abdulmajid College of Teachers Education — Since 1998 G.C</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="topbar-right">
+        <nav class="welcome-nav">
+          <a href="#about">Nagu Saabsan</a>
+          <a href="#programs">Waaxyaha</a>
+          <a href="#contact">Xidhiidhka</a>
+        </nav>
+
+        <button type="button" class="btn-secondary top-auth" id="openSignupModal">
+          <i class='bx bx-user-plus'></i>
+          <span>Signup</span>
+        </button>
+
+        <button type="button" class="btn-primary welcome-login-btn top-auth" id="openLoginModal">
+          <i class='bx bx-log-in'></i>
+          <span>Login</span>
+        </button>
+      </div>
+    </header>
+
+    {% endblock %}
+    
+    {% block content %}
+    {% endblock %}
+
+    {% block footer %}
+    <!-- FOOTER -->
+    <footer class="welcome-footer" id="contact">
+      <div class="footer-left">
+        <img src="{% static 'img/logo.png' %}" alt="DACTE Logo" class="college-logo">
+        <span>Kulliyada Waxbarashada Bareyaasha Dr. Cabdulmajid — DACTE</span>
+      </div>
+      <p>© 2026 Dr. Abdulmajid College of Teachers Education. Dhammaan xuquuqdu way dhowran tahay.</p>
+    </footer>
+{% endblock %}
+  </div>
+</body>
+</html>
+
+

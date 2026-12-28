@@ -1,0 +1,190 @@
+{% extends 'admin/main.html' %}
+
+{% block content %}
+
+    <!-- DASHBOARD BODY -->
+{% block button %}{% endblock %} 
+
+      <!-- KPI / STATS CARDS -->
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon blue"><i class='bx bxs-user-account'></i></div>
+          <div class="stat-details">
+            <h3 id="totalStudentsCount">{{ total_students|default:"2,450" }}</h3>
+            <p>Wadarta Ardayda</p>
+            <span class="trend up"><i class='bx bx-up-arrow-alt'></i> +12% Sanadkan</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon navy"><i class='bx bxs-chalkboard'></i></div>
+          <div class="stat-details">
+            <h3>{{ total_teachers|default:"118" }}</h3>
+            <p>Macallimiinta & Bareyaasha</p>
+            <span class="trend up"><i class='bx bx-check-circle'></i> 100% Diyaar</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon teal"><i class='bx bxs-layer'></i></div>
+          <div class="stat-details">
+            <h3>{{ total_departments|default:"14" }}</h3>
+            <p>Waaxyaha Waxbarashada</p>
+            <span class="trend neutral">Diploma & Degree</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon gold"><i class='bx bxs-award'></i></div>
+          <div class="stat-details">
+            <h3>{{ pass_rate|default:"94.2%" }}</h3>
+            <p>Heerka Gudbidda (Pass Rate)</p>
+            <span class="trend up"><i class='bx bx-up-arrow-alt'></i> +3.4% Semester-kii hore</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- MAIN DATA SECTION (TABLE + ANNOUNCEMENTS) -->
+      <section class="dashboard-grid" id="students" >
+        <!-- Recent Students Table -->
+        <div class="card table-card" style="max-height: 600px; overflow-x: auto; overflow-y: auto; width: 100%;">
+          <div class="card-header">
+            <h3>Diiwaanka Ardayda Ugu Dambeeyay</h3>
+            <div class="filter-group">
+              <select id="deptFilter">
+                <option value="all">Dhammaan Waaxyaha</option>
+                <option value="Mathematics">Mathematics </option>
+                <option value="Somali">Somali</option>
+                <option value="English (DACTE/2026/001)">English</option>
+                <option value="General Sciense">General Sciense</option>
+                <option value="Environmental Sciense">Environmental Sciense</option>
+                <option value="ECC">ECC</option>
+                <option value="Moral">moral</option>
+              </select>
+            </div>
+          </div>
+          <div class="search-box">
+            <i class='bx bx-search'></i>
+            <input type="text" id="globalSearch" placeholder="Raadi arday, ID, ama waax...">
+          </div>
+          <br>
+
+          <div class="table-responsive">
+            <table id="studentsTable">
+              <thead>
+                <tr>
+                  <th>ID-ga Ardayga</th>
+                  <th>Magaca Oo Dhammaystiran</th>
+                  <th>Waaxda (Department)</th>
+                  <th>Sanadka</th>
+                  <th>Xaaladda</th>
+                  <th>Ficil</th>
+                </tr>
+              </thead>
+              <tbody id="studentsTableBody">
+                {% for student in students %}
+                <tr data-dept="{{ student.department }}">
+                  <td><strong>{{ student.student_id }}</strong></td>
+                  <td>{{ student.first_name }} {{ student.midle_name }} {{ student.last_name }}</td>
+                  <td>{{ student.department }}</td>
+                  <td>{{ student.academic_year }}</td>
+                  <td><span class="status-badge status-active">{{ student.status }}</span></td>
+                  <td>
+                    <form method="POST" action="{% url 'delete_student' student.pk %}" style="display:inline;" onsubmit="return confirm('Ma hubtaa inaad tirtirto diiwaanka ardaygan?');">
+                      {% csrf_token %}
+                      <button type="submit" class="delete-btn" title="Tirtir">
+                        <i class='bx bx-trash'></i>
+                      </button>
+                    </form>
+                  </td>
+                </tr>
+                {% empty %}
+                <tr class="empty-row">
+                  <td colspan="6" style="text-align:center; color:#64748b;">
+                    Weli arday laguma diiwaangelin database-ka. Riix "Diiwaangeli Arday Cusub".
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Announcements & Quick Info -->
+        <div class="card info-card" id="announcements">
+          <div class="card-header">
+            <h3>Ogeysiisyada Kulliyadda</h3>
+          </div>
+          <div class="announcement-list">
+            {% for item in announcements %}
+            <div class="announcement-item">
+              <span class="tag {{ item.tag_color }}">{{ item.tag_label }}</span>
+              <h4>{{ item.title }}</h4>
+              <p>{{ item.message }}</p>
+              <small>{{ item.created_at|timesince }} ka hor</small>
+            </div>
+            {% empty %}
+            <div class="announcement-item">
+              <span class="tag blue">Imtixaan</span>
+              <h4>Jadwalka Imtixaanka Final-ka</h4>
+              <p>Imtixaanka semester-ka 1-aad waxa uu bilaabmayaa Isniinta soo socota 8:30 AM.</p>
+              <small>2 saacadood ka hor</small>
+            </div>
+            <div class="announcement-item">
+              <span class="tag green">Diiwaangelin</span>
+              <h4>Xidhitaanka Diiwaangelinta Cusub</h4>
+              <p>Ardayda cusub waa inay dhammaystiraan waraaqaha aqoonsiga ka hor Jimcaha.</p>
+              <small>Shalay</small>
+            </div>
+            <div class="announcement-item">
+              <span class="tag orange">Shir</span>
+              <h4>Shirka Madaxda Waaxyaha</h4>
+              <p>Dhammaan madaxda waaxyaha waxaa lagu wargelinayaa shirka hoolka weyn.</p>
+              <small>3 maalmood ka hor</small>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+    
+  
+
+  <!-- MODAL: ADD NEW STUDENT -->
+  <div class="modal-overlay" id="studentModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Diiwaangeli Arday Cusub</h3>
+        <button type="button" class="close-modal" id="closeModalBtn"><i class='bx bx-x'></i></button>
+      </div>
+      <form method="POST" action="{% url 'admin' %}">
+        {% csrf_token %}
+    
+        {% for field in form %}
+        <div class="form-group">
+            <label for="{{ field.id_for_label }}">
+                {{ field.label }}
+            </label>
+
+            {{ field }}
+
+            {% if field.errors %}
+                <small class="text-danger">
+                    {{ field.errors }}
+                </small>
+            {% endif %}
+        </div>
+        {% endfor %}
+
+        <div class="modal-actions">
+            <button type="button" class="btn-secondary">
+                Jooji
+            </button>
+    
+            <button type="submit" class="btn-primary">
+                Kaydi Ardayga
+            </button>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}

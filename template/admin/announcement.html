@@ -1,0 +1,69 @@
+{% extends 'admin/main.html' %}
+{% block button %}
+        <a href="{% url 'add_announcements' %}" type="button" class="btn-primary" id="openModalBtn">
+          <i class='bx bx-plus'></i> Kudar ogaysis Cusub
+        </a>
+        {% endblock %} 
+{% block content %}
+<section class="dashboard-grid" id="announcements">
+  <div class="card table-card" style="max-height: 600px; min-height: 450px; overflow-x: auto; overflow-y: auto; width: 100%;">
+    <div class="card-header">
+      <h3>Ogaysiisyada (Announcements)</h3>
+      <div class="filter-group">
+        <select id="tagFilter">
+          <option value="all">Dhammaan Noocyada</option>
+          
+          {% for anno in announcements %}
+          <option value="{{anno.tag_color}}">{{anno.tag_label}}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <div class="search-box">
+      <i class='bx bx-search'></i>
+      <input type="text" id="globalSearch" placeholder="Raadi cinwaan ama fariin...">
+    </div>
+    <br>
+
+    <div class="table-responsive">
+      <table id="announcementsTable">
+        <thead>
+          <tr>
+            <th>Cinwaanka</th>
+            <th>Nooca / Tag</th>
+            <th>Fariinta</th>
+            <th>Taariikhda</th>
+            <th>Ficil</th>
+          </tr>
+        </thead>
+        <tbody id="announcementsTableBody">
+          {% for ann in announcements %}
+          <tr data-tag="{{ ann.tag_color }}">
+            <td><strong>{{ ann.title }}</strong></td>
+            <td><span class="status-badge status-active">{{ ann.tag_label }} ({{ ann.get_tag_color_display }})</span></td>
+            <td>{{ ann.message|truncatewords:18 }}</td>
+            <td>{{ ann.created_at|date:"Y-m-d" }}</td>
+            <td>
+              <form method="POST" action="{% url 'delete_announcement' ann.pk %}" style="display:inline;" onsubmit="return confirm('Ma hubtaa inaad tirtirto ogaysiiskan?');">
+                {% csrf_token %}
+                <button type="submit" class="delete-btn" title="Tirtir">
+                  <i class='bx bx-trash'></i>
+                </button>
+              </form>
+            </td>
+          </tr>
+          {% empty %}
+          <tr class="empty-row">
+            <td colspan="5" style="text-align:center; color:#64748b;">
+              Weli ogaysiis lama daabicin. Riix "Ogaysiis Cusub".
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+
+{% endblock %}

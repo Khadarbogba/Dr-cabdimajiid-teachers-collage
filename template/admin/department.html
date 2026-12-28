@@ -1,0 +1,61 @@
+{% extends 'admin/main.html' %}
+{% block button %}
+        <a href="{% url 'add_department' %}" type="button" class="btn-primary" id="openModalBtn">
+          <i class='bx bx-plus'></i> Diiwaangeli waax Cusub
+        </a>
+        {% endblock %} 
+
+{% block content %}
+<section class="dashboard-grid" id="departments">
+  <div class="card table-card" style="max-height: 600px; min-height: 450px; overflow-x: auto; overflow-y: auto; width: 100%;">
+    <div class="card-header">
+      <h3>Diiwaanka Waaxyaha (Departments)</h3>
+    </div>
+    <div class="search-box">
+      <i class='bx bx-search'></i>
+      <input type="text" id="globalSearch" placeholder="Raadi waax, koodh, ama madaxa waaxda...">
+    </div>
+    <br>
+
+    <div class="table-responsive">
+      <table id="departmentsTable">
+        <thead>
+          <tr>
+            <th>Koodhka</th>
+            <th>Magaca Waaxda</th>
+            <th>Madaxa Waaxda</th>
+            <th>Sharaxaad</th>
+            <th>Ficil</th>
+          </tr>
+        </thead>
+        <tbody id="departmentsTableBody">
+          {% for dept in departments %}
+          <tr>
+            <td><strong>{{ dept.code }}</strong></td>
+            <td>{{ dept.name }}</td>
+            <td>{{ dept.head_of_department|default:"-" }}</td>
+            <td>{{ dept.description|default:"-"|truncatewords:12 }}</td>
+            <td>
+              <form method="POST" action="{% url 'delete_department' dept.pk %}" style="display:inline;" onsubmit="return confirm('Ma hubtaa inaad tirtirto waaxdan?');">
+                {% csrf_token %}
+                <button type="submit" class="delete-btn" title="Tirtir">
+                  <i class='bx bx-trash'></i>
+                </button>
+              </form>
+            </td>
+          </tr>
+          {% empty %}
+          <tr class="empty-row">
+            <td colspan="5" style="text-align:center; color:#64748b;">
+              Weli waax laguma darin database-ka. Riix "Waax Cusub".
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+
+{% endblock %}
