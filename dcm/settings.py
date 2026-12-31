@@ -31,10 +31,14 @@ DEBUG = os.environ.get("DEBUG", "False") == "True"
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = [  "dr-cabdimajiid-teachers-collage-68h.vercel.app",
+ALLOWED_HOSTS = [
+    "dr-cabdimajiid-teachers-collage-68h.vercel.app",
+    "dr-cabdimajiid-teachers-collage-68hx-6gk08zpvg.vercel.app",
     ".vercel.app",
     "localhost",
-    "127.0.0.1",,]
+    "127.0.0.1",
+]
+
 CSRF_TRUSTED_ORIGINS = [ 
     'http://localhost:8000',
     'https://fdb1cf5757848d.app.lhr.life',
