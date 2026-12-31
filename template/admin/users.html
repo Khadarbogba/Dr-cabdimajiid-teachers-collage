@@ -1,7 +1,7 @@
 {% extends 'admin/main.html' %}
 {% block button %}
         <a href="{% url 'add_department' %}" type="button" class="btn-primary" id="openModalBtn">
-          <i class='bx bx-plus'></i> Diiwaangeli waax Cusub
+          <i class='bx bx-plus'></i> Kudar Isticmaale
         </a>
         {% endblock %} 
 
@@ -9,7 +9,7 @@
 <section class="dashboard-grid" id="departments">
   <div class="card table-card" style="max-height: 600px; min-height: 450px; overflow-x: auto; overflow-y: auto; width: 100%;">
     <div class="card-header">
-      <h3>Diiwaanka Waaxyaha (Departments)</h3>
+      <h3>Diiwaanka Isticmalayasha (Users)</h3>
     </div>
     <div class="search-box">
       <i class='bx bx-search'></i>
@@ -25,6 +25,7 @@
             <th>Usernameka</th>
             <th>Emailka</th>
             <th>Rolka</th>
+            <th>authorized</th>
             <th>Ficil</th>
           </tr>
         </thead>
