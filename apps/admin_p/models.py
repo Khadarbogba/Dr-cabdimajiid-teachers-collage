@@ -109,6 +109,7 @@ class Student(models.Model):
   mobile = models.IntegerField()
   slug = models.SlugField(max_length=255, unique=True)
   created_at = models.DateTimeField(auto_now_add=True)
+  img = models.ImageField(upload_to='profile')
 
   class Meta:
     ordering = ["-created_at"]
